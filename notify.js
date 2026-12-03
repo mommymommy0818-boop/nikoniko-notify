@@ -23,7 +23,7 @@ function build(day, events) {
   const list = events.filter(e => e.date === ds).sort((a, b) => (a.start || "").localeCompare(b.start || ""));
   if (!list.length) return { title, body: "予定はありません" };
   const lines = list.slice(0, 8).map(e => {
-    const t = e.start ? e.start + (e.end ? "〜" + e.end : "") : "終日";
+    const t = e.start ? e.start + (e.end ? "〜" + e.end : "") : e.end ? "〜" + e.end : "終日";
     return `${t} ${e.title || ""}［${PEOPLE[e.person] || ""}］${e.place ? " " + e.place : ""}`;
   });
   if (list.length > 8) lines.push(`ほか${list.length - 8}件`);
