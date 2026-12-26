@@ -4,7 +4,7 @@ const admin = require("firebase-admin");
 admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)) });
 const db = admin.firestore();
 
-const PEOPLE = ["パパ", "ママ", "吹奏楽部", "バトン", "アップルムーン", "ナナ（その他）", "家族", "パパとママ", "パパとナナ", "ママとナナ"];
+const PEOPLE = ["パパ", "ママ", "吹奏楽部", "バトン", "アップルムーン", "ナナ（その他）", "家族", "パパとママ", "パパとナナ", "ママとナナ", "栄進ゼミ"];
 const WINDOW_MIN = 120;   // 時刻から2時間以内なら、遅れていても送る（GitHubの実行は遅れることがあるため）
 
 const p = n => String(n).padStart(2, "0");
